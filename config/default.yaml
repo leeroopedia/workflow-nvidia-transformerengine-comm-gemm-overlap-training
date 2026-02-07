@@ -1,0 +1,41 @@
+# Default configuration for Comm+GEMM Overlap Training
+# These defaults target a TransformerLayer on 8x H100 GPUs.
+
+# Model architecture
+model:
+  num_heads: 64
+  head_dim: 128
+  ffn_multiplier: 4       # ffn_hidden_size = ffn_multiplier * hidden_size
+  layer_type: "TransformerLayer"  # One of: Linear, LayerNormLinear, LayerNormMLP, MultiheadAttention, TransformerLayer
+
+# Training
+training:
+  num_iters: 5
+  batch_size: 2
+  seq_length: 2048
+  learning_rate: 0.0001
+  seed: 1234
+
+# Precision
+precision:
+  fp8: false               # Enable FP8 via te.autocast
+  fp8_format: "HYBRID"     # HYBRID = E4M3 forward / E5M2 backward
+  amax_history_len: 32
+  amax_compute_algo: "max"
+
+# Parallelism
+parallelism:
+  num_replicas: 1          # Number of data-parallel replicas (1 = pure tensor-parallelism)
+  use_global_replica_count: false
+
+# Communication overlap
+overlap:
+  enabled: true            # Master toggle for comm+GEMM overlap (Userbuffers)
+  bootstrap_backend: "nccl"  # Backend for Userbuffers bootstrap: nccl, gloo, or mpi
+
+# Runtime
+runtime:
+  tcp_init: false
+  bind_to_device: false
+  verbose: false
+  debug: false

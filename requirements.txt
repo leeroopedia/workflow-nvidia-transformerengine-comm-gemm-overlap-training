@@ -1,0 +1,7 @@
+# Core dependencies
+torch>=2.1.0
+transformer-engine>=1.7.0
+pyyaml>=6.0
+
+# Testing
+pytest>=7.0
